@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 音频拼接剪辑器 - 无障碍版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header role="banner">
+            <h1>音频拼接剪辑工具</h1>
+            <p class="subtitle">上传多个音频，设置保留时长，一键合并导出</p>
+        </header>
+
+        <main role="main">
+            <section class="upload-section" aria-labelledby="upload-heading">
+                <h2 id="upload-heading" class="visually-hidden">上传区域</h2>
+                
+                <label for="audio-upload" class="custom-file-upload">
+                    <span role="button" aria-pressed="false">+ 添加音频项目</span>
+                </label>
+                <input type="file" id="audio-upload" accept="audio/*" multiple 
+                       class="sr-only" aria-describedby="file-format-hint">
+                
+                <p id="file-format-hint" class="hint">支持 MP3, WAV, M4A 等格式</p>
+            </section>
+
+            <section class="audio-list-container" aria-labelledby="list-heading">
+                <h2 id="list-heading">已添加的音频列表</h2>
+                <div id="audio-list" class="audio-list" 
+                     aria-live="polite" 
+                     role="list">
+                    <div class="empty-state" role="listitem">暂无音频，请点击上方按钮添加</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="controls-bar" role="contentinfo">
+            <div class="status-info" id="status-info" 
+                 aria-live="assertive" 
+                 role="status">
+                等待操作...
+            </div>
+            <button id="export-btn" class="primary-btn" disabled 
+                    aria-label="生成并下载最终拼接后的音频文件">
+                生成并下载最终音频
+            </button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
